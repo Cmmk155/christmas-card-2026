@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>You&rsquo;ve got mail&hellip;</title>
+  <meta name="description" content="Tap to open your Christmas card.">
+  <meta property="og:title" content="You&rsquo;ve got mail&hellip;">
+  <meta property="og:description" content="Tap to open your Christmas card.">
+  <!-- Asks search engines not to list this page -->
+  <meta name="robots" content="noindex, nofollow, noimageindex">
+  <meta name="theme-color" content="#6b1122">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Homemade+Apple&family=La+Belle+Aurore&family=Pinyon+Script&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="snow" aria-hidden="true"></canvas>
+
+  <img class="branch left" src="assets/greenery.png" alt="">
+  <img class="branch right" src="assets/greenery.png" alt="">
+
+  <!-- 1. THE SEALED ENVELOPE -->
+  <section id="stage">
+    <p class="greeting">You&rsquo;ve got mail&hellip;</p>
+
+    <button id="envelope" type="button" aria-label="Open your Christmas card">
+      <span class="back"></span>
+      <span class="flap">
+        <span class="face outside"></span>
+        <span class="face lining"></span>
+      </span>
+      <span class="slot"></span>
+      <span class="pocket"><span class="pocket-sides"></span><span class="pocket-base"></span></span>
+
+      <span class="ribbon down"></span>
+      <span class="ribbon across"></span>
+      <span class="bow">
+        <img src="assets/bow.png" alt="" width="760" height="600">
+        <svg class="seal" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>
+            <radialGradient id="wax" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#f7df98"/><stop offset=".45" stop-color="#d9a441"/><stop offset="1" stop-color="#a06c1c"/></radialGradient>
+            <radialGradient id="dish" cx=".6" cy=".7" r=".8"><stop offset="0" stop-color="#ecc465"/><stop offset="1" stop-color="#bf8729"/></radialGradient>
+          </defs>
+          <path fill="url(#wax)" stroke="#7d5215" stroke-width="1.6" d="M58 5c12-3 20 4 29 9s19 10 22 21-1 17 3 28-2 21-10 29-17 9-26 16-20 7-30 3-20-4-28-13S9 81 6 70s3-18 4-29 9-19 18-25S46 8 58 5Z"/>
+          <circle cx="60" cy="60" r="38" fill="url(#dish)" stroke="#8a5c18" stroke-width="1.8"/>
+          <circle cx="61" cy="61.500" r="38.500" fill="none" stroke="#ffedb5" stroke-width="1.200" opacity=".8"/>
+          <path fill="none" stroke="#fff4cf" stroke-width="3" stroke-linecap="round" opacity=".7" d="M20 40c4-10 11-17 21-21"/>
+          <text x="60" y="70.500" class="light">CM</text><text x="59" y="69.500">CM</text>
+        </svg>
+      </span>
+    </button>
+
+    <p class="hint">Tap to open</p>
+  </section>
+
+  <!-- 2. THE CARD, PHOTOGRAPHS AND LETTER -->
+  <main id="inside" hidden>
+    <article class="card" id="card" aria-label="Merry Christmas 2026. A painted Christmas tree with presents, a nutcracker and a little Swiss chalet.">
+      <div class="panel">
+        <img id="cardPicture" class="photo" alt="" hidden>
+        <h1>Merry<br>Christmas</h1>
+        <p class="year">2026</p>
+      </div>
+    </article>
+
+    <article class="letter reveal">
+      <div class="letter-frame">
+        <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+        <p class="letter-head">Merry Christmas<br><span class="amp">&amp;</span> a Happy New Year</p>
+        <p>Wishing you a Christmas full of peace, joy and cherished moments with those you love, and a beautiful and blessed 2027.</p>
+        <p class="blessing">May the love of <span class="cap-g">G</span>od fill your heart and your home this Christmas.</p>
+        <p class="with-love">With love,</p>
+        <p class="signature">Chiara</p>
+      </div>
+    </article>
+
+    <section id="photos" class="reveal" aria-label="Photographs" hidden></section>
+
+    <button id="replay" class="reveal" type="button">Close and open again</button>
+  </main>
+
+  <button id="sound" type="button" aria-pressed="true" aria-label="Music" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3Z"/><path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+  <audio id="music" loop preload="auto" src="assets/christmas-music.mp3"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
